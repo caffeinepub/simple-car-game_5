@@ -1,0 +1,67 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-simple-top-down-car-driving-game-where-the-player-controls-a-car-that-moves-left-and-right-to-dodge-oncoming-traffic-on-a-scrolling-road-the-game-should-include-player-car-controlled-by-arrow-keys-or-a-d-keys-randomly-spawning-enemy-obstacle-cars-moving-downward-increasing-difficulty-over-time-faster-scroll-speed-a-score-counter-that-increments-while-the-player-survives-collision-detection-that-ends-the-game-and-a-game-over-screen-with-the-final-score-and-a-restart-button",
+      "featureTitle": "Create a simple top-down car driving game where the player controls a car that moves left and right to dodge oncoming traffic on a scrolling road. The game should include: player car controlled by arrow keys or A/D keys, randomly spawning enemy/obstacle cars moving downward, increasing difficulty over time (faster scroll speed), a score counter that increments while the player survives, collision detection that ends the game, and a game over screen with the final score and a restart button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GameCanvas.tsx",
+        "frontend/src/components/GameOverScreen.tsx",
+        "frontend/src/hooks/useGameLoop.ts",
+        "frontend/src/pages/Game.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-store-and-persist-the-player-s-all-time-high-score-on-the-backend-so-it-survives-page-refreshes-display-the-high-score-on-the-game-screen-alongside-the-current-score",
+      "featureTitle": "Store and persist the player's all-time high score on the backend so it survives page refreshes. Display the high score on the game screen alongside the current score.",
+      "files": [
+        "frontend/src/pages/Game.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-retro-arcade-visual-theme-bright-neon-colors-on-a-dark-background-pixel-style-or-bold-chunky-typography-for-score-and-ui-labels-a-dark-asphalt-road-with-lane-markings-and-vibrant-colored-cars-keep-the-ui-minimal-and-focused-on-the-game-canvas",
+      "featureTitle": "Apply a cohesive retro arcade visual theme: bright neon colors on a dark background, pixel-style or bold chunky typography for score and UI labels, a dark asphalt road with lane markings, and vibrant colored cars. Keep the UI minimal and focused on the game canvas.",
+      "files": [
+        "frontend/src/components/GameCanvas.tsx",
+        "frontend/src/components/GameOverScreen.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/Game.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

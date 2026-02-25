@@ -1,0 +1,19 @@
+{
+  "backend/main.mo": "Motoko actor that stores and updates a persistent high score, exposing submit and getHighScore endpoints.",
+  "feature_evidence.json": "Feature evidence report mapping three game features (core gameplay, high score persistence, retro visual theme) to their implementing source files and test IDs.",
+  "frontend-file-summaries.txt": "JSON document containing one-line summaries of each frontend source file for quick reference during build planning.",
+  "frontend/index.css": "Tailwind base stylesheet defining OKLCH CSS custom property color tokens for light and dark themes used across the app.",
+  "frontend/index.html": "HTML entry point titled 'Simple Car Game' that mounts the React app into a root div via main.tsx.",
+  "frontend/src/App.tsx": "Root React component that renders the single Game page as the entire application.",
+  "frontend/src/components/GameCanvas.tsx": "Canvas component that renders the scrolling road, player car, and enemy cars using preloaded images with fallback drawing, and accepts a render callback from the game loop.",
+  "frontend/src/components/GameOverScreen.tsx": "Overlay component displayed on game over, showing final score, best score, a new high score celebration, and a 'Play Again' button with neon arcade styling.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an authenticated or anonymous backend actor using React Query, invalidating dependent queries when the identity changes.",
+  "frontend/src/hooks/useGameLoop.ts": "Custom hook implementing the full game loop via requestAnimationFrame, handling player movement, enemy spawning, collision detection, score tracking, and difficulty scaling.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides a React context and hook for Internet Identity authentication, managing login/logout state and persisting identity via AuthClient.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for fetching the backend high score and submitting a new high score via the canister actor.",
+  "frontend/src/index.css": "Global stylesheet defining CSS custom properties for a retro neon dark theme, Tailwind base layers, and neon text/border utility classes.",
+  "frontend/src/main.tsx": "Application entry point that mounts the React app wrapped with QueryClientProvider and InternetIdentityProvider.",
+  "frontend/src/pages/Game.tsx": "Main game page component that orchestrates the game loop, score display, high score syncing with the backend, and renders the canvas and game-over screen.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending the theme with neon colors, arcade/orbitron fonts, oklch-based design tokens, and custom keyframe animations.",
+  "project_state.json": "Project metadata file tracking implemented features, architectural notes, and requirements for the Simple Car Game project."
+}

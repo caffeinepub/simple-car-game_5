@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.375rem;
+        --background: 0.1 0.01 260;
+        --foreground: 0.95 0.02 200;
+        --card: 0.14 0.02 260;
+        --card-foreground: 0.95 0.02 200;
+        --popover: 0.14 0.02 260;
+        --popover-foreground: 0.95 0.02 200;
+        --primary: 0.82 0.22 195;
+        --primary-foreground: 0.08 0.01 260;
+        --secondary: 0.18 0.03 260;
+        --secondary-foreground: 0.95 0.02 200;
+        --muted: 0.18 0.03 260;
+        --muted-foreground: 0.55 0.05 240;
+        --accent: 0.75 0.28 330;
+        --accent-foreground: 0.08 0.01 260;
+        --destructive: 0.65 0.28 25;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.25 0.04 260;
+        --input: 0.25 0.04 260;
+        --ring: 0.82 0.22 195;
+        --chart-1: 0.82 0.22 195;
+        --chart-2: 0.75 0.28 330;
+        --chart-3: 0.85 0.25 100;
+        --chart-4: 0.7 0.25 150;
+        --chart-5: 0.65 0.28 25;
+        --sidebar: 0.12 0.02 260;
+        --sidebar-foreground: 0.95 0.02 200;
+        --sidebar-primary: 0.82 0.22 195;
+        --sidebar-primary-foreground: 0.08 0.01 260;
+        --sidebar-accent: 0.18 0.03 260;
+        --sidebar-accent-foreground: 0.95 0.02 200;
+        --sidebar-border: 0.25 0.04 260;
+        --sidebar-ring: 0.82 0.22 195;
+
+        /* Neon accent tokens */
+        --neon-cyan: 0.82 0.22 195;
+        --neon-magenta: 0.75 0.28 330;
+        --neon-yellow: 0.88 0.22 100;
+        --neon-green: 0.78 0.22 150;
+        --road-dark: 0.12 0.01 260;
+    }
+
+    .dark {
+        --background: 0.1 0.01 260;
+        --foreground: 0.95 0.02 200;
+        --card: 0.14 0.02 260;
+        --card-foreground: 0.95 0.02 200;
+        --popover: 0.14 0.02 260;
+        --popover-foreground: 0.95 0.02 200;
+        --primary: 0.82 0.22 195;
+        --primary-foreground: 0.08 0.01 260;
+        --secondary: 0.18 0.03 260;
+        --secondary-foreground: 0.95 0.02 200;
+        --muted: 0.18 0.03 260;
+        --muted-foreground: 0.55 0.05 240;
+        --accent: 0.75 0.28 330;
+        --accent-foreground: 0.08 0.01 260;
+        --destructive: 0.65 0.28 25;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.25 0.04 260;
+        --input: 0.25 0.04 260;
+        --ring: 0.82 0.22 195;
+        --chart-1: 0.82 0.22 195;
+        --chart-2: 0.75 0.28 330;
+        --chart-3: 0.85 0.25 100;
+        --chart-4: 0.7 0.25 150;
+        --chart-5: 0.65 0.28 25;
+        --sidebar: 0.12 0.02 260;
+        --sidebar-foreground: 0.95 0.02 200;
+        --sidebar-primary: 0.82 0.22 195;
+        --sidebar-primary-foreground: 0.08 0.01 260;
+        --sidebar-accent: 0.18 0.03 260;
+        --sidebar-accent-foreground: 0.95 0.02 200;
+        --sidebar-border: 0.25 0.04 260;
+        --sidebar-ring: 0.82 0.22 195;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Orbitron', sans-serif;
+    }
+}
+
+.font-arcade {
+    font-family: 'Press Start 2P', monospace;
+}
+
+.font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+}
+
+.neon-text-cyan {
+    color: oklch(var(--neon-cyan));
+    text-shadow: 0 0 8px oklch(var(--neon-cyan) / 0.8), 0 0 20px oklch(var(--neon-cyan) / 0.4);
+}
+
+.neon-text-magenta {
+    color: oklch(var(--neon-magenta));
+    text-shadow: 0 0 8px oklch(var(--neon-magenta) / 0.8), 0 0 20px oklch(var(--neon-magenta) / 0.4);
+}
+
+.neon-text-yellow {
+    color: oklch(var(--neon-yellow));
+    text-shadow: 0 0 8px oklch(var(--neon-yellow) / 0.8), 0 0 20px oklch(var(--neon-yellow) / 0.4);
+}
+
+.neon-border-cyan {
+    border-color: oklch(var(--neon-cyan));
+    box-shadow: 0 0 8px oklch(var(--neon-cyan) / 0.5), inset 0 0 8px oklch(var(--neon-cyan) / 0.1);
+}
+
+.neon-border-magenta {
+    border-color: oklch(var(--neon-magenta));
+    box-shadow: 0 0 8px oklch(var(--neon-magenta) / 0.5), inset 0 0 8px oklch(var(--neon-magenta) / 0.1);
+}
+
+.neon-btn {
+    background: transparent;
+    border: 2px solid oklch(var(--neon-cyan));
+    color: oklch(var(--neon-cyan));
+    text-shadow: 0 0 8px oklch(var(--neon-cyan) / 0.8);
+    box-shadow: 0 0 12px oklch(var(--neon-cyan) / 0.4), inset 0 0 12px oklch(var(--neon-cyan) / 0.05);
+    transition: all 0.2s ease;
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 0.05em;
+}
+
+.neon-btn:hover {
+    background: oklch(var(--neon-cyan) / 0.15);
+    box-shadow: 0 0 24px oklch(var(--neon-cyan) / 0.7), inset 0 0 16px oklch(var(--neon-cyan) / 0.1);
+    transform: scale(1.03);
+}
+
+.neon-btn:active {
+    transform: scale(0.98);
+}
+
+.game-canvas-wrapper {
+    position: relative;
+    display: inline-block;
+    border: 2px solid oklch(var(--neon-cyan));
+    box-shadow: 0 0 20px oklch(var(--neon-cyan) / 0.5), 0 0 60px oklch(var(--neon-cyan) / 0.2);
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.8; }
+    94% { opacity: 1; }
+    96% { opacity: 0.9; }
+    97% { opacity: 1; }
+}
+
+.flicker {
+    animation: flicker 4s infinite;
+}
+
+@keyframes pulse-neon {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.pulse-neon {
+    animation: pulse-neon 1.5s ease-in-out infinite;
+}

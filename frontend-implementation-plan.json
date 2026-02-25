@@ -1,0 +1,108 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Road Rush - Simple Car Game",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a top-down car driving game with scrolling road, dodging obstacles, collision detection, scoring, and game over screen",
+      "acceptanceCriteria": [
+        "Player car renders on screen and responds to left/right keyboard input",
+        "Road scrolls continuously giving the illusion of forward movement",
+        "Obstacle cars spawn at random horizontal positions and move toward the player",
+        "Score increments each second the player survives",
+        "Collision between player car and obstacle ends the game",
+        "Game over screen displays final score and a restart button",
+        "Restart button resets the game to initial state",
+        "Difficulty (scroll speed and spawn rate) increases gradually over time"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Game.tsx",
+          "operation": "create",
+          "description": "Create the main Game page component that hosts the game canvas, renders the player car sprite (frontend/public/assets/generated/player-car.dim_64x128.png), enemy car sprites (frontend/public/assets/generated/enemy-car-1.dim_64x128.png and frontend/public/assets/generated/enemy-car-2.dim_64x128.png), and road tile background (frontend/public/assets/generated/road-tile.dim_256x512.png). Implement keyboard input handling (arrow keys and A/D keys) for left/right movement. Implement scrolling road animation by translating the road tile vertically. Spawn enemy cars at random horizontal positions with downward movement. Implement collision detection between player car and enemy cars. Display current score and high score overlays. Handle game over state and show game over screen with final score and restart button. Gradually increase difficulty by incrementing scroll speed and enemy spawn rate over time. This is a 2D game."
+        },
+        {
+          "path": "frontend/src/hooks/useGameLoop.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage the game loop using requestAnimationFrame. Handle game state updates including player position, enemy positions, road scroll offset, score incrementing each second, difficulty scaling, and collision checks. Return game state and control functions (start, restart, pause)."
+        },
+        {
+          "path": "frontend/src/components/GameCanvas.tsx",
+          "operation": "create",
+          "description": "Create a GameCanvas component that renders the game using HTML5 canvas or div-based rendering. Draw the scrolling road using the generated road tile image (frontend/public/assets/generated/road-tile.dim_256x512.png), player car using the generated player car image (frontend/public/assets/generated/player-car.dim_64x128.png), and enemy cars using the generated enemy car images (frontend/public/assets/generated/enemy-car-1.dim_64x128.png and frontend/public/assets/generated/enemy-car-2.dim_64x128.png). Accept game state as props and render all game entities."
+        },
+        {
+          "path": "frontend/src/components/GameOverScreen.tsx",
+          "operation": "create",
+          "description": "Create a GameOverScreen component that displays when the game ends. Show final score, high score, and a restart button. Accept onRestart callback prop to reset the game."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Game page into the app routing so it is accessible. Add a route that renders the Game component as the main page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Persist high score on backend and display it on the game screen",
+      "acceptanceCriteria": [
+        "Backend exposes a query to get the current high score",
+        "Backend exposes an update to set a new high score if it exceeds the stored one",
+        "High score is displayed on the game UI next to the current score",
+        "High score updates immediately after a game over if the player beat it"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Game.tsx",
+          "operation": "modify",
+          "description": "Integrate high score fetching and submission. On component mount, call the backend query getHighScore() to retrieve the current high score and display it alongside the current score. On game over, if the final score exceeds the high score, call the backend update submit(newHighScore) to persist the new high score, then update the displayed high score immediately."
+        },
+        {
+          "path": "frontend/src/hooks/useHighScore.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage high score state. Provide functions to fetch the high score from the backend using getHighScore() and submit a new high score using submit(newHighScore). Return the current high score value and submission function."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Apply retro arcade visual theme with neon colors, bold typography, and minimal UI",
+      "acceptanceCriteria": [
+        "Dark background with neon accent colors is used consistently",
+        "Score and title text uses a bold, arcade-style font",
+        "Road has visible lane markings that scroll with the road",
+        "Player and enemy cars are distinctly colored and clearly visible",
+        "UI elements outside the game canvas are minimal and uncluttered"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to apply a retro arcade theme. Set a dark background color (e.g., #0a0a0a or #1a1a2e). Import and apply a bold, arcade-style font (e.g., Press Start 2P from Google Fonts or a similar pixel font). Define neon accent colors as CSS variables (e.g., bright cyan, magenta, yellow) for consistent use across the app."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind config to include the retro arcade theme. Add custom color palette with dark background and neon accent colors. Configure font family to use the arcade-style font. Ensure minimal and uncluttered UI by setting appropriate spacing and typography scales."
+        },
+        {
+          "path": "frontend/src/components/GameCanvas.tsx",
+          "operation": "modify",
+          "description": "Apply visual styling to the game canvas. Ensure the road tile (frontend/public/assets/generated/road-tile.dim_256x512.png) renders with visible lane markings that scroll continuously. Render player car (frontend/public/assets/generated/player-car.dim_64x128.png) and enemy cars (frontend/public/assets/generated/enemy-car-1.dim_64x128.png, frontend/public/assets/generated/enemy-car-2.dim_64x128.png) with distinct, vibrant colors that stand out against the dark road. Use neon colors for any overlays or UI elements within the canvas."
+        },
+        {
+          "path": "frontend/src/pages/Game.tsx",
+          "operation": "modify",
+          "description": "Apply arcade theme styling to the Game page. Use bold, arcade-style typography for score and high score labels. Keep UI elements minimal and focused on the game canvas. Use neon accent colors for text and buttons. Ensure the dark background is applied to the page."
+        },
+        {
+          "path": "frontend/src/components/GameOverScreen.tsx",
+          "operation": "modify",
+          "description": "Style the GameOverScreen with the retro arcade theme. Use bold, arcade-style font for the game over message and score display. Apply neon accent colors to the restart button and text. Keep the layout minimal and centered."
+        }
+      ]
+    }
+  ]
+}

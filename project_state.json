@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A simple, easy car game project.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Top-down view pixel-art style red sports car on a transparent background (player-car.dim_64x128.png)\n- Top-down view pixel-art style yellow sedan car on a transparent background (enemy-car-1.dim_64x128.png)\n- Top-down view pixel-art style blue SUV car on a transparent background (enemy-car-2.dim_64x128.png)\n- Dark asphalt road tile with white dashed center lane markings, seamlessly tileable vertically (road-tile.dim_256x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-simple-top-down-car-driving-game-where-the-player-controls-a-car-that-moves-left-and-right-to-dodge-oncoming-traffic-on-a-scrolling-road-the-game-should-include-player-car-controlled-by-arrow-keys-or-a-d-keys-randomly-spawning-enemy-obstacle-cars-moving-downward-increasing-difficulty-over-time-faster-scroll-speed-a-score-counter-that-increments-while-the-player-survives-collision-detection-that-ends-the-game-and-a-game-over-screen-with-the-final-score-and-a-restart-button",
+      "title": "Create a simple top-down car driving game where the player controls a car that moves left and right to dodge oncoming traffic on a scrolling road. The game should include: player car controlled by arrow keys or A/D keys, randomly spawning enemy/obstacle cars moving downward, increasing difficulty over time (faster scroll speed), a score counter that increments while the player survives, collision detection that ends the game, and a game over screen with the final score and a restart button.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-store-and-persist-the-player-s-all-time-high-score-on-the-backend-so-it-survives-page-refreshes-display-the-high-score-on-the-game-screen-alongside-the-current-score",
+      "title": "Store and persist the player's all-time high score on the backend so it survives page refreshes. Display the high score on the game screen alongside the current score.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-retro-arcade-visual-theme-bright-neon-colors-on-a-dark-background-pixel-style-or-bold-chunky-typography-for-score-and-ui-labels-a-dark-asphalt-road-with-lane-markings-and-vibrant-colored-cars-keep-the-ui-minimal-and-focused-on-the-game-canvas",
+      "title": "Apply a cohesive retro arcade visual theme: bright neon colors on a dark background, pixel-style or bold chunky typography for score and UI labels, a dark asphalt road with lane markings, and vibrant colored cars. Keep the UI minimal and focused on the game canvas.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [],
+  "gameProjectType": "2d",
+  "projectName": "Simple Car Game",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

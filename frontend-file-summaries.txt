@@ -1,0 +1,10 @@
+{
+  "frontend/src/index.css": "Global styles with retro arcade theme using OKLCH color tokens, Press Start 2P and Orbitron fonts, neon glow utilities, and dark background design system.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with arcade/orbitron font families, neon color tokens, and neon box-shadow utilities.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching the backend high score and submitting a new high score via the backend actor.",
+  "frontend/src/hooks/useGameLoop.ts": "Custom hook managing the requestAnimationFrame game loop, player movement, enemy spawning, collision detection, score tracking, and difficulty scaling.",
+  "frontend/src/components/GameCanvas.tsx": "HTML5 Canvas component that renders the scrolling road, player car, enemy cars (with image assets and fallback drawing), and start screen overlay.",
+  "frontend/src/components/GameOverScreen.tsx": "Overlay component shown on game over, displaying final score, high score, new high score celebration, and a restart button with neon arcade styling.",
+  "frontend/src/pages/Game.tsx": "Main game page orchestrating the game loop, canvas, score display, high score sync with backend, start/restart flow, controls hint, header, and footer.",
+  "frontend/src/App.tsx": "Root app component that renders the Game page directly as the single-page application."
+}

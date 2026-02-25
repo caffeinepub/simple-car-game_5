@@ -1,0 +1,87 @@
+{
+  "kind": "build_request",
+  "title": "Simple Car Game",
+  "projectName": "Road Rush",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a simple top-down car driving game where the player controls a car that moves left and right to dodge oncoming traffic on a scrolling road. The game should include: player car controlled by arrow keys or A/D keys, randomly spawning enemy/obstacle cars moving downward, increasing difficulty over time (faster scroll speed), a score counter that increments while the player survives, collision detection that ends the game, and a game over screen with the final score and a restart button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Simple car game easy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player car renders on screen and responds to left/right keyboard input",
+        "Road scrolls continuously giving the illusion of forward movement",
+        "Obstacle cars spawn at random horizontal positions and move toward the player",
+        "Score increments each second the player survives",
+        "Collision between player car and obstacle ends the game",
+        "Game over screen displays final score and a restart button",
+        "Restart button resets the game to initial state",
+        "Difficulty (scroll speed and spawn rate) increases gradually over time"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Store and persist the player's all-time high score on the backend so it survives page refreshes. Display the high score on the game screen alongside the current score.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Simple car game easy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a query to get the current high score",
+        "Backend exposes an update to set a new high score if it exceeds the stored one",
+        "High score is displayed on the game UI next to the current score",
+        "High score updates immediately after a game over if the player beat it"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Apply a cohesive retro arcade visual theme: bright neon colors on a dark background, pixel-style or bold chunky typography for score and UI labels, a dark asphalt road with lane markings, and vibrant colored cars. Keep the UI minimal and focused on the game canvas.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dark background with neon accent colors is used consistently",
+        "Score and title text uses a bold, arcade-style font",
+        "Road has visible lane markings that scroll with the road",
+        "Player and enemy cars are distinctly colored and clearly visible",
+        "UI elements outside the game canvas are minimal and uncluttered"
+      ]
+    }
+  ],
+  "constraints": [
+    "Game logic and rendering must be implemented in the frontend only (React + canvas or React Three Fiber); do not route game state through the backend except for high score persistence",
+    "Do not use external game engine libraries beyond Three.js / React Three Fiber if needed"
+  ],
+  "nonGoals": [
+    "Multiplayer or networked gameplay",
+    "Mobile touch controls",
+    "User authentication or per-user score tracking",
+    "Sound effects or music",
+    "Complex 3D environments"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Top-down view pixel-art style red sports car on a transparent background (player-car.dim_64x128.png)",
+      "Top-down view pixel-art style yellow sedan car on a transparent background (enemy-car-1.dim_64x128.png)",
+      "Top-down view pixel-art style blue SUV car on a transparent background (enemy-car-2.dim_64x128.png)",
+      "Dark asphalt road tile with white dashed center lane markings, seamlessly tileable vertically (road-tile.dim_256x512.png)"
+    ],
+    "edits": []
+  }
+}
